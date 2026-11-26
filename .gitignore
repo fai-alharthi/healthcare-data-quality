@@ -1,0 +1,9 @@
+ # Secrets
+.env
+
+# Data files (the Kaggle CSV is large and public)
+*.csv
+
+# Jupyter / Python temp files 
+.ipynb_checkpoints/
+__pycache__/
