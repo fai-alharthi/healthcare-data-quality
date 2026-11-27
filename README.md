@@ -30,36 +30,13 @@ Accuracy, Validity, Uniqueness, Comprehensiveness (hard rules: the record is exc
 
 MySQL 8 (Workbench), Python (mysql-connector-python, pandas), Jupyter, Power BI Desktop, DAX.
 
-## Repository Structure
-
-```
-healthcare-data-quality/
-├── README.md
-├── .gitignore
-├── sql/
-│ ├── 01_schema.sql # dq_rules, dq_results, healthcare_quarantine tables
-│ ├── 02_functions.sql # fn_title_case() function + dq_source view
-│ ├── 03_seed_rules.sql # The 8 metadata-driven data quality rules
-│ ├── 04_metadata_engine.sql # sp_run_dq_checks stored procedure (dynamic SQL)
-│ ├── 05_snapshot.sql # dq_snapshot table (Before vs After ETL results)
-│ └── 06_run_checks.sql # Truncates results, runs the checks, shows output
-├── python/
-│ ├── healthcare_etl.ipynb # Extractor / Validator / Corrector / Reloader
-│ └── requirements.txt
-├── dashboard/
-│ ├── healthcare_dq.pbix # Power BI report
-│ └── dashboard_main.png # Dashboard screenshot
-└── docs/
-└── rules_catalog.md # Description of every rule
-```
-
 ## How to Run
 
 1. Download the dataset from Kaggle: `prasad22/healthcare-dataset` and import it into MySQL as `healthcare.healthcare_dataset`.
 2. Add a row id: `ALTER TABLE healthcare_dataset ADD COLUMN row_id INT AUTO_INCREMENT PRIMARY KEY;`
-3. Run the SQL files in order: `01` to `06` (folder `sql/`).
-4. Install the Python packages: `pip install -r python/requirements.txt`
-5. Open `python/healthcare_etl.ipynb`, set your MySQL password in the connection cell, and run it.
+3. Run the SQL files in order: `01` to `06` (folder `SQL/`).
+4. Install the Python packages: `pip install -r Python/requirements.txt`
+5. Open `Python/healthcare_etl.ipynb`, set your MySQL password in the connection cell, and run it.
 6. Re-run `06_run_checks.sql`, then run the commented "After ETL" block in `05_snapshot.sql` once.
 7. Open `dashboard/healthcare_dq.pbix` in Power BI Desktop and refresh.
 
