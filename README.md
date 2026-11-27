@@ -31,12 +31,12 @@ Accuracy, Validity, Uniqueness, Comprehensiveness (hard rules: the record is exc
 6. Re-run `06_run_checks.sql`, then run the commented "After ETL" block in `05_snapshot.sql` once.
 7. Open `dashboard/healthcare_dq.pbix` in Power BI Desktop and refresh.
 
-## 💡 Why I Built This
+## Why I Built This
 I wanted to practice data quality the way it is done in real teams: rules
 stored as data instead of hard-coded checks, and bad records isolated
 instead of deleted.
 
-## 🧗 Challenges I Faced
+## Challenges I Faced
 - Counting results correctly: running the checks twice doubled the numbers,
 so I made the run idempotent (TRUNCATE before each run).
 - Name casing: MySQL comparisons ignore case by default, so I used BINARY.
