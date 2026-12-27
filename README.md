@@ -42,3 +42,33 @@ so I made the run idempotent (TRUNCATE before each run).
 - Name casing: MySQL comparisons ignore case by default, so I used BINARY.
 - The ETL crashed when there were 0 pending records, so I initialized all
 counters at the start.
+
+## ❄️ Snowflake Implementation
+
+The same framework rebuilt in Snowflake with enterprise governance (requires **Enterprise edition**).
+Result matches MySQL: **111,609 → 56,034 violations (-49.8%)**.
+
+| Rule | Before | After |
+|---|---:|---:|
+| CONS_NAMECASE | 55,467 | 0 |
+| VAL_BILLING | 108 | 0 |
+| UNIQ_DUP | 534 | 534 |
+| TIME_OLD | 55,500 | 55,500 |
+| **Total** | **111,609** | **56,034** |
+
+> **Why only -49.8%?** 55,500 of the remaining violations come from `TIME_OLD`, an informational
+> timeliness rule: the dataset is historical, so every record is older than two years by design.
+> All fixable issues were corrected (100%); the only hard-rule violations left are 534 duplicates,
+> quarantined for manual review.
+
+**Governance:** RBAC role hierarchy (`dq_analyst` → `dq_steward` → `dq_engineer`), tag-based dynamic
+masking for PHI/PII, hourly monitoring Task with alert below 99.5%, `ACCESS_HISTORY` audit view,
+and a data dictionary (`docs/data_dictionary.csv`).
+
+| Analyst (masked) | Steward (full access) |
+|---|---|
+| ![Analyst](docs/screenshots/masking_analyst.png) | ![Steward](docs/screenshots/masking_steward.png) |
+
+**How to run:** in a Snowflake Enterprise account, run the files in `snowflake/` in order
+(`00_setup.sql` → `08_dictionary.sql`). Load the CSV via Snowsight in step 02, and replace
+`YOUR_USER` in `01_roles.sql`. Suspend the Task after testing to save credits.
